@@ -467,7 +467,7 @@ HTML_TEMPLATE = """
             .then(r => r.json())
             .then(data => {
                 if(!data || !data.length) { 
-                    document.getElementById('clientslist').innerHTML = '<p>No hay clientes configurados.</p>'; 
+                    document.getElementById('clientsList').innerHTML = '<p>No hay clientes configurados.</p>'; 
                     return; 
                 }
                 let h = '<table><tr><th>Nombre</th><th>Dominio</th><th>Horario</th><th>Intervalo</th><th>Tableros</th><th>Acciones</th></tr>';
@@ -485,11 +485,11 @@ HTML_TEMPLATE = """
                         </td>
                     </tr>`;
                 });
-                document.getElementById('clientslist').innerHTML = h + '</table>';
+                document.getElementById('clientsList').innerHTML = h + '</table>';
             })
             .catch(err => {
                 console.error("Error al cargar clientes:", err);
-                document.getElementById('clientslist').innerHTML = '<p style="color:#f87171;">Error al cargar clientes.</p>';
+                document.getElementById('clientsList').innerHTML = '<p style="color:#f87171;">Error al cargar clientes.</p>';
             });
     }
 
@@ -560,7 +560,7 @@ HTML_TEMPLATE = """
             .then(r => r.json())
             .then(boards => {
                 if(!boards.length) {
-                    document.getElementById('boardslist').innerHTML = '<p>Sin tableros configurados para este cliente.</p>';
+                    document.getElementById('boardsList').innerHTML = '<p>Sin tableros configurados para este cliente.</p>';
                     return;
                 }
                 let h = '<table><tr><th>Tablero</th><th>Filtro JQL</th><th>Horas/SP</th><th>Acciones</th></tr>';
@@ -576,7 +576,7 @@ HTML_TEMPLATE = """
                         </td>
                     </tr>`;
                 });
-                document.getElementById('boardslist').innerHTML = h + '</table>';
+                document.getElementById('boardsList').innerHTML = h + '</table>';
             });
     }
 
